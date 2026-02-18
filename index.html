@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КВИЗ с цветными пузырьками</title>
+    <style>
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        }
+
+        /* ===== ЦВЕТНЫЕ ПУЗЫРЬКИ ===== */
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: floatAround 15s infinite ease-in-out;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.5);
+            filter: blur(1px);
+        }
+
+        /* Разные цвета для пузырьков */
+        .bubble:nth-child(1) { background: rgba(255, 100, 100, 0.7); width: 90px; height: 90px; left: 5%; animation-duration: 18s; }
+        .bubble:nth-child(2) { background: rgba(100, 255, 100, 0.7); width: 50px; height: 50px; left: 15%; animation-duration: 12s; animation-delay: 2s; }
+        .bubble:nth-child(3) { background: rgba(100, 100, 255, 0.7); width: 120px; height: 120px; left: 25%; animation-duration: 22s; animation-delay: 1s; }
+        .bubble:nth-child(4) { background: rgba(255, 255, 100, 0.7); width: 40px; height: 40px; left: 35%; animation-duration: 10s; animation-delay: 3s; }
+        .bubble:nth-child(5) { background: rgba(255, 100, 255, 0.7); width: 150px; height: 150px; left: 45%; animation-duration: 25s; animation-delay: 2.5s; }
+        .bubble:nth-child(6) { background: rgba(100, 255, 255, 0.7); width: 70px; height: 70px; left: 55%; animation-duration: 16s; animation-delay: 1.5s; }
+        .bubble:nth-child(7) { background: rgba(255, 150, 100, 0.7); width: 100px; height: 100px; left: 65%; animation-duration: 20s; animation-delay: 0.5s; }
+        .bubble:nth-child(8) { background: rgba(200, 100, 255, 0.7); width: 45px; height: 45px; left: 75%; animation-duration: 11s; animation-delay: 4s; }
+        .bubble:nth-child(9) { background: rgba(100, 200, 150, 0.7); width: 130px; height: 130px; left: 85%; animation-duration: 23s; animation-delay: 2.2s; }
+        .bubble:nth-child(10) { background: rgba(255, 200, 100, 0.7); width: 80px; height: 80px; left: 95%; animation-duration: 17s; animation-delay: 3.7s; }
+        .bubble:nth-child(11) { background: rgba(255, 80, 80, 0.7); width: 55px; height: 55px; left: 10%; animation-duration: 13s; animation-delay: 1.2s; }
+        .bubble:nth-child(12) { background: rgba(80, 255, 80, 0.7); width: 160px; height: 160px; left: 20%; animation-duration: 26s; animation-delay: 0.8s; }
+        .bubble:nth-child(13) { background: rgba(80, 80, 255, 0.7); width: 65px; height: 65px; left: 30%; animation-duration: 14s; animation-delay: 2.8s; }
+        .bubble:nth-child(14) { background: rgba(255, 255, 80, 0.7); width: 110px; height: 110px; left: 40%; animation-duration: 19s; animation-delay: 3.3s; }
+        .bubble:nth-child(15) { background: rgba(255, 80, 255, 0.7); width: 75px; height: 75px; left: 50%; animation-duration: 15s; animation-delay: 4.5s; }
+        .bubble:nth-child(16) { background: rgba(80, 255, 255, 0.7); width: 95px; height: 95px; left: 60%; animation-duration: 21s; animation-delay: 1.8s; }
+        .bubble:nth-child(17) { background: rgba(200, 150, 100, 0.7); width: 85px; height: 85px; left: 70%; animation-duration: 18s; animation-delay: 2.3s; }
+        .bubble:nth-child(18) { background: rgba(150, 100, 200, 0.7); width: 115px; height: 115px; left: 80%; animation-duration: 24s; animation-delay: 1.1s; }
+        .bubble:nth-child(19) { background: rgba(100, 150, 200, 0.7); width: 135px; height: 135px; left: 90%; animation-duration: 22s; animation-delay: 3.9s; }
+        .bubble:nth-child(20) { background: rgba(200, 200, 100, 0.7); width: 105px; height: 105px; left: 98%; animation-duration: 19s; animation-delay: 2.7s; }
+
+        @keyframes floatAround {
+            0% {
+                bottom: -200px;
+                transform: translateX(0) rotate(0deg) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translateX(40px) rotate(90deg) scale(1.1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateX(-30px) rotate(180deg) scale(0.9);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translateX(50px) rotate(270deg) scale(1.2);
+                opacity: 0.7;
+            }
+            100% {
+                bottom: 120vh;
+                transform: translateX(-40px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ===== ГЛАВНЫЙ КОНТЕЙНЕР ===== */
+        .game-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* ===== ЖИЗНИ ===== */
+        .lives-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .heart {
+            font-size: 45px;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.7));
+        }
+
+        .heart.lost {
+            opacity: 0.2;
+            filter: grayscale(1);
+        }
+
+        /* ===== ТЕЛЕВИЗОР ===== */
+        .tv-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .tv-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .tv-content {
+            text-align: center;
+            color: white;
+            font-size: 90px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 15px;
+            animation: tvFlicker 0.2s infinite, tvGlitch 3s infinite;
+            text-shadow: 0 0 30px red, 0 0 60px red;
+            font-family: 'Courier New', monospace;
+        }
+
+        .tv-content small {
+            display: block;
+            font-size: 35px;
+            margin-top: 25px;
+            letter-spacing: 8px;
+            opacity: 0.8;
+        }
+
+        @keyframes tvFlicker {
+            0% { opacity: 1; }
+            25% { opacity: 0.7; }
+            50% { opacity: 1; }
+            75% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes tvGlitch {
+            0% { transform: skew(0deg); }
+            10% { transform: skew(8deg); }
+            20% { transform: skew(-8deg); }
+            30% { transform: skew(0deg); }
+            40% { transform: translate(3px, -3px); }
+            50% { transform: translate(-3px, 3px); }
+            60% { transform: translate(0); }
+            100% { transform: skew(0deg); }
+        }
+
+        .tv-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.5) 0px,
+                rgba(255, 255, 255, 0.1) 2px,
+                rgba(0, 0, 0, 0.5) 4px
+            );
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* ===== СТИЛИ КВИЗА ===== */
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            font-size: 1.3em;
+            background: rgba(102, 126, 234, 0.15);
+            padding: 18px 25px;
+            border-radius: 20px;
+        }
+
+        #question-counter {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 40px;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        #score {
+            font-weight: bold;
+            font-size: 1.4em;
+            color: #764ba2;
+        }
+
+        #question {
+            font-size: 28px;
+            margin: 35px 0;
+            color: #333;
+            line-height: 1.5;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .option-btn {
+            padding: 22px 20px;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 18px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+            border-color: #667eea;
+        }
+
+        .option-btn.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .option-btn.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+            animation: wrongShake 0.5s ease;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-12px); }
+            75% { transform: translateX(12px); }
+        }
+
+        #next-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            font-size: 22px;
+            border-radius: 18px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        #next-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        #next-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .result-container {
+            text-align: center;
+            padding: 35px;
+        }
+
+        .result-container h2 {
+            font-size: 2.8em;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .result-score {
+            font-size: 4em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        #restart-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+
+        #restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        @media (max-width: 700px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            #question {
+                font-size: 22px;
+            }
+            
+            .tv-content {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ЦВЕТНЫЕ ПУЗЫРЬКИ (20 штук) -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <!-- ЭФФЕКТ СТАРОГО ТЕЛЕВИЗОРА -->
+    <div class="tv-overlay" id="tvOverlay">
+        <div class="tv-content">
+            GAME OVER
+            <small>сигнал потерян</small>
+        </div>
+        <div class="tv-lines"></div>
+    </div>
+
+    <!-- ОСНОВНАЯ ИГРА -->
+    <div class="game-wrapper">
+        <div class="quiz-container" id="quiz-container"></div>
+    </div>
+
+    <script>
+        // ===== ВОПРОСЫ =====
+        const questions = [
+            {
+                question: "🔥 Какая планета вращается 'лежа на боку'?",
+                options: ["Сатурн", "Уран", "Нептун", "Марс"],
+                correct: 1
+            },
+            {
+                question: "🐙 Сколько сердец у осьминога?",
+                options: ["1", "2", "3", "4"],
+                correct: 2
+            },
+            {
+                question: "🎬 Какую фразу сказал Вито Корлеоне в 'Крестном отце'?",
+                options: [
+                    "Я сделаю предложение, от которого нельзя отказаться",
+                    "Держи друзей близко",
+                    "Месть холодна",
+                    "Оставь револьвер"
+                ],
+                correct: 0
+            },
+            {
+                question: "📺 Какой сериал начинается с кадра, где точат фрезу?",
+                options: ["Секретные материалы", "Твин Пикс", "Во все тяжкие", "Друзья"],
+                correct: 1
+            },
+            {
+                question: "🧠 Сколько нейронов в мозге человека?",
+                options: ["1 млн", "86 млрд", "1000", "50 млн"],
+                correct: 1
+            },
+            {
+                question: "🎮 Что означает 'Wi-Fi'?",
+                options: [
+                    "Wireless Fidelity",
+                    "White Fire",
+                    "Это просто бренд",
+                    "Wide Frequency"
+                ],
+                correct: 2
+            },
+            {
+                question: "🏛️ Какой князь повесил щит на ворота Царьграда?",
+                options: ["Иван Грозный", "Олег Вещий", "Владимир", "Александр Невский"],
+                correct: 1
+            },
+            {
+                question: "🎭 Кто сыграл Джокера в 'Темном рыцаре'?",
+                options: ["Джек Николсон", "Хит Леджер", "Хоакин Феникс", "Джаред Лето"],
+                correct: 1
+            },
+            {
+                question: "🌍 Что такое 'пояс Койпера'?",
+                options: [
+                    "Пояс астероидов",
+                    "Область за Нептуном",
+                    "Кольцо Сатурна",
+                    "Название станции"
+                ],
+                correct: 1
+            },
+            {
+                question: "⚡ Сколько времени длится день на Венере?",
+                options: ["24 часа", "243 дня", "12 часов", "Месяц"],
+                correct: 1
+            }
+        ];
+
+        // ===== ПЕРЕМЕННЫЕ =====
+        let currentQuestion = 0;
+        let lives = 3;
+        let score = 0;
+        let answerSelected = false;
+
+        // ===== DOM ЭЛЕМЕНТЫ =====
+        const container = document.getElementById('quiz-container');
+        const tvOverlay = document.getElementById('tvOverlay');
+
+        // ===== ФУНКЦИЯ ОТРИСОВКИ ЖИЗНЕЙ =====
+        function renderLives() {
+            let livesHtml = '<div class="lives-container">';
+            for (let i = 0; i < 3; i++) {
+                if (i < lives) {
+                    livesHtml += '<span class="heart">❤️</span>';
+                } else {
+                    livesHtml += '<span class="heart lost">❤️</span>';
+                }
+            }
+            livesHtml += '</div>';
+            return livesHtml;
+        }
+
+        // ===== ФУНКЦИЯ GAME OVER =====
+        function showGameOver() {
+            tvOverlay.classList.add('active');
+            
+            setTimeout(() => {
+                restartGame();
+            }, 3000);
+        }
+
+        // ===== ОТРИСОВКА ВОПРОСА =====
+        function renderQuestion() {
+            if (lives <= 0) {
+                showGameOver();
+                return;
+            }
+
+            if (currentQuestion >= questions.length) {
+                showResult();
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            
+            let html = `
+                <h1>🎯 КВИЗ: 3 ЖИЗНИ</h1>
+                ${renderLives()}
+                <div class="header-info">
+                    <span id="question-counter">Вопрос ${currentQuestion + 1} / ${questions.length}</span>
+                    <span id="score">⭐ ${score}</span>
+                </div>
+                <div id="question">${q.question}</div>
+                <div class="options" id="options-container">
+            `;
+
+            q.options.forEach((option, index) => {
+                html += `<button class="option-btn" data-index="${index}">${option}</button>`;
+            });
+
+            html += `
+                </div>
+                <button id="next-btn" disabled>Далее →</button>
+            `;
+
+            container.innerHTML = html;
+
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', handleAnswerClick);
+            });
+
+            document.getElementById('next-btn').addEventListener('click', handleNextClick);
+        }
+
+        // ===== ОБРАБОТКА ОТВЕТА =====
+        function handleAnswerClick(event) {
+            if (answerSelected) return;
+
+            const selectedBtn = event.target;
+            const selectedIndex = parseInt(selectedBtn.dataset.index);
+            const currentQ = questions[currentQuestion];
+            
+            answerSelected = true;
+            
+            if (selectedIndex === currentQ.correct) {
+                selectedBtn.classList.add('correct');
+                score++;
+            } else {
+                selectedBtn.classList.add('wrong');
+                document.querySelectorAll('.option-btn')[currentQ.correct].classList.add('correct');
+                lives--;
+                
+                const livesContainer = document.querySelector('.lives-container');
+                if (livesContainer) {
+                    livesContainer.outerHTML = renderLives();
+                }
+            }
+
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+            });
+
+            document.getElementById('score').innerHTML = `⭐ ${score}`;
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        // ===== КНОПКА "ДАЛЕЕ" =====
+        function handleNextClick() {
+            if (!answerSelected) return;
+            
+            currentQuestion++;
+            answerSelected = false;
+            
+            renderQuestion();
+        }
+
+        // ===== ПОКАЗ РЕЗУЛЬТАТА =====
+        function showResult() {
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            let message = '';
+            if (percentage >= 80) message = '🔥 Ты легенда!';
+            else if (percentage >= 50) message = '👍 Неплохо!';
+            else message = '💪 Попробуй еще!';
+
+            const html = `
+                <div class="result-container">
+                    <h2>🎉 Квиз завершен!</h2>
+                    ${renderLives()}
+                    <div class="result-score">${score} / ${questions.length}</div>
+                    <div style="font-size: 26px; margin: 25px;">${message}</div>
+                    <button id="restart-btn" onclick="restartGame()">🔄 Играть снова</button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        // ===== ПЕРЕЗАПУСК =====
+        function restartGame() {
+            currentQuestion = 0;
+            lives = 3;
+            score = 0;
+            answerSelected = false;
+            tvOverlay.classList.remove('active');
+            renderQuestion();
+        }
+
+        window.restartGame = restartGame;
+
+        // ===== СТАРТ =====
+        renderQuestion();
+    </script>
+</body>
+</html>
